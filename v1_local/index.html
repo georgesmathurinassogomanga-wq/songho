@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Songho Ewondo - Jeu de Songo Traditionnel</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Jouez au Songho (Songo), le jeu de semailles traditionnel camerounais (variante Ewondo/Bulu). Version locale premium pour deux joueurs sur le même écran.">
+  <meta name="keywords" content="Songho, Songo, Awalé, Mankala, Cameroun, Ewondo, Bulu, Jeu de plateau, Semer, Graines, Traditionnel">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Styling -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <h1>Songho <span>Ewondo</span></h1>
+        <p class="tagline">Variante traditionnelle Ewondo / Bulu (Cameroun)</p>
+      </div>
+      <div class="header-controls">
+        <button id="btn-sound" class="icon-btn" title="Activer/Désactiver le son">
+          <svg class="sound-on-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <svg class="sound-off-icon hidden" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <button id="btn-rotate" class="icon-btn" title="Tourner le plateau">
+          <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+        </button>
+        <button id="btn-reset" class="btn btn-secondary">Réinitialiser</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="game-main">
+      <!-- Left Panel: Game board and status -->
+      <section class="game-board-section">
+        <!-- Status Banner -->
+        <div id="game-status-banner" class="status-banner">
+          <div class="turn-indicator pulse">
+            Tour du joueur : <span id="current-player-text">Sud</span>
+          </div>
+          <p id="game-alert-msg" class="alert-msg"></p>
+        </div>
+
+        <!-- The Board Container -->
+        <div class="board-wrapper">
+          <!-- North Label (Player 2) -->
+          <div class="camp-label north-label">CAMP NORD (Joueur 2)</div>
+
+          <!-- Main Board -->
+          <div id="songo-board" class="songo-board">
+            <!-- Pits North Row (N0 to N6) -->
+            <div class="board-row north-row">
+              <div class="pit-container" data-player="north" data-index="0">
+                <div class="pit-label pit-humain">1</div>
+                <div class="pit" id="pit-n0"></div>
+                <div class="pit-label pit-code">N0</div>
+              </div>
+              <div class="pit-container" data-player="north" data-index="1">
+                <div class="pit-label pit-humain">2</div>
+                <div class="pit" id="pit-n1"></div>
+                <div class="pit-label pit-code">N1</div>
+              </div>
+              <div class="pit-container" data-player="north" data-index="2">
+                <div class="pit-label pit-humain">3</div>
+                <div class="pit" id="pit-n2"></div>
+                <div class="pit-label pit-code">N2</div>
+              </div>
+              <div class="pit-container" data-player="north" data-index="3">
+                <div class="pit-label pit-humain">4</div>
+                <div class="pit" id="pit-n3"></div>
+                <div class="pit-label pit-code">N3</div>
+              </div>
+              <div class="pit-container" data-player="north" data-index="4">
+                <div class="pit-label pit-humain">5</div>
+                <div class="pit" id="pit-n4"></div>
+                <div class="pit-label pit-code">N4</div>
+              </div>
+              <div class="pit-container" data-player="north" data-index="5">
+                <div class="pit-label pit-humain">6</div>
+                <div class="pit" id="pit-n5"></div>
+                <div class="pit-label pit-code">N5</div>
+              </div>
+              <div class="pit-container" data-player="north" data-index="6">
+                <div class="pit-label pit-humain">7 <span class="pit-tag">Attaque</span></div>
+                <div class="pit" id="pit-n6"></div>
+                <div class="pit-label pit-code">N6</div>
+              </div>
+            </div>
+
+            <!-- Central Divider -->
+            <div class="board-divider"></div>
+
+            <!-- Pits South Row (S0 to S6) - Note: In physical cycle Sud goes right to left (S6 to S0) but visually displayed left to right -->
+            <div class="board-row south-row">
+              <div class="pit-container" data-player="south" data-index="0">
+                <div class="pit-label pit-code">S0</div>
+                <div class="pit" id="pit-s0"></div>
+                <div class="pit-label pit-humain">7 <span class="pit-tag">Attaque</span></div>
+              </div>
+              <div class="pit-container" data-player="south" data-index="1">
+                <div class="pit-label pit-code">S1</div>
+                <div class="pit" id="pit-s1"></div>
+                <div class="pit-label pit-humain">6</div>
+              </div>
+              <div class="pit-container" data-player="south" data-index="2">
+                <div class="pit-label pit-code">S2</div>
+                <div class="pit" id="pit-s2"></div>
+                <div class="pit-label pit-humain">5</div>
+              </div>
+              <div class="pit-container" data-player="south" data-index="3">
+                <div class="pit-label pit-code">S3</div>
+                <div class="pit" id="pit-s3"></div>
+                <div class="pit-label pit-humain">4</div>
+              </div>
+              <div class="pit-container" data-player="south" data-index="4">
+                <div class="pit-label pit-code">S4</div>
+                <div class="pit" id="pit-s4"></div>
+                <div class="pit-label pit-humain">3</div>
+              </div>
+              <div class="pit-container" data-player="south" data-index="5">
+                <div class="pit-label pit-code">S5</div>
+                <div class="pit" id="pit-s5"></div>
+                <div class="pit-label pit-humain">2</div>
+              </div>
+              <div class="pit-container" data-player="south" data-index="6">
+                <div class="pit-label pit-code">S6</div>
+                <div class="pit" id="pit-s6"></div>
+                <div class="pit-label pit-humain">1</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- South Label (Player 1) -->
+          <div class="camp-label south-label">CAMP SUD (Joueur 1)</div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Scores, logs, unit tests -->
+      <section class="game-sidebar">
+        <!-- Scoreboard -->
+        <div class="card score-card">
+          <h2>Scores</h2>
+          <div class="score-row">
+            <div class="score-player south">
+              <span class="player-name">Sud (J1)</span>
+              <div class="score-value" id="score-south">0</div>
+            </div>
+            <div class="score-divider">vs</div>
+            <div class="score-player north">
+              <span class="player-name">Nord (J2)</span>
+              <div class="score-value" id="score-north">0</div>
+            </div>
+          </div>
+          <!-- Score bars -->
+          <div class="progress-container">
+            <div class="progress-bar-label">Objectif Victoire : 40 graines</div>
+            <div class="progress-track">
+              <div id="progress-south" class="progress-fill south" style="width: 0%"></div>
+              <div id="progress-north" class="progress-fill north" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Log -->
+        <div class="card history-card">
+          <h2>Historique de la partie</h2>
+          <div id="history-list" class="history-list">
+            <div class="empty-history">Aucun coup joué. Cliquez sur une case en surbrillance pour commencer.</div>
+          </div>
+        </div>
+
+        <!-- Unit Tests Card -->
+        <div class="card test-card collapsed" id="test-panel">
+          <div class="test-header" onclick="toggleTestPanel()">
+            <h2>Tests Unitaires Moteur (17 obligatoires)</h2>
+            <span class="test-toggle-icon">▼</span>
+          </div>
+          <div class="test-body">
+            <button id="btn-run-tests" class="btn btn-primary btn-sm">Lancer les tests du moteur</button>
+            <div id="test-results" class="test-results">
+              <p class="text-muted">Les tests valident la conformité absolue aux règles du Songho Ewondo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Project Details -->
+    <footer class="app-footer">
+      <p>Projet Songho | Auteur : NYUMEA PEHA DARYL G. | Matricule : 24H2571 | Université de Yaoundé 1</p>
+    </footer>
+  </div>
+
+  <!-- End Game Modal -->
+  <div id="end-game-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-winner-title">Partie Terminée !</h2>
+      <p id="modal-winner-text">Le joueur Sud a gagné la partie.</p>
+      <div class="modal-stats">
+        <div>Score Sud : <span id="modal-score-south">0</span></div>
+        <div>Score Nord : <span id="modal-score-north">0</span></div>
+        <div id="modal-reason-text" class="reason-text">Victoire par score de 40.</div>
+      </div>
+      <button id="btn-modal-restart" class="btn btn-primary">Nouvelle Partie</button>
+    </div>
+  </div>
+
+  <!-- Engine & Game Logic Files -->
+  <script src="js/core/constants.js"></script>
+  <script src="js/core/coordinates.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/sowing.js"></script>
+  <script src="js/core/capture.js"></script>
+  <script src="js/core/legal-moves.js"></script>
+  <script src="js/core/end-game.js"></script>
+  <script src="js/core/engine.js"></script>
+  <script src="js/core/tests.js"></script>
+  <!-- UI & Controls -->
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
